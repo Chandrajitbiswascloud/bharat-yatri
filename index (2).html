@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bharat Yatri — Official National Mobility & Tourism Portal</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+    <!-- Google Material Symbols -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <style>
+        :root {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active-tab {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal {
+            transition: opacity 0.2s ease, visibility 0.2s ease;
+        }
+
+        .modal-active {
+            opacity: 1 !important;
+            visibility: visible !important;
+            pointer-events: auto !important;
+        }
+
+        .yatri-card-gradient {
+            background: linear-gradient(135deg, #000666 0%, #1a237e 45%, #0d47a1 100%);
+        }
+
+        .rupay-card-gradient {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+        }
+
+        .visa-card-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 50%, #2563eb 100%);
+        }
+
+        .mastercard-card-gradient {
+            background: linear-gradient(135deg, #7c2d12 0%, #9a3412 50%, #c2410c 100%);
+        }
+
+        @keyframes pulse-sos {
+            0%, 100% { box-shadow: 0 0 12px rgba(220, 38, 38, 0.4); }
+            50% { box-shadow: 0 0 24px rgba(220, 38, 38, 0.8); }
+        }
+
+        .sos-glow {
+            animation: pulse-sos 2s infinite;
+        }
+
+        @keyframes scan-line {
+            0% { top: 0%; }
+            50% { top: 90%; }
+            100% { top: 0%; }
+        }
+
+        .qr-scanner-line {
+            position: absolute;
+            left: 5%;
+            right: 5%;
+            height: 3px;
+            background: #10b981;
+            box-shadow: 0 0 10px #10b981;
+            animation: scan-line 2.5s ease-in-out infinite;
+        }
+    </style>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+    <!-- Tailwind Theme Configuration -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#000666",
+                        "primary-container": "#1a237e",
+                        "primary-fixed": "#e0e0ff",
+                        "on-primary": "#ffffff",
+                        "background": "#f8fafc",
+                        "surface": "#ffffff",
+                        "surface-container": "#f1f5f9",
+                        "surface-container-low": "#f8fafc",
+                        "on-background": "#0f172a",
+                        "on-surface-variant": "#475569",
+                        "outline-variant": "#cbd5e1"
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-background min-h-screen relative overflow-x-hidden text-on-background pb-20">
+
+    <!-- Top Government Enterprise App Header -->
+    <header class="sticky top-0 z-40 glass-header border-b border-slate-200 shadow-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between">
+            <!-- Brand & Gov Emblem -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-primary flex items-center justify-center shadow-md">
+                    <span class="material-symbols-outlined text-white text-[22px]" style="font-variation-settings: 'FILL' 1;">directions_transit</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="font-extrabold text-xl text-primary tracking-tight leading-tight">Bharat Yatri</span>
+                        <span class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] uppercase font-bold px-2 py-0.5 rounded-md">Official National Portal</span>
+                    </div>
+                    <p class="text-[11px] text-slate-500 font-medium">National Common Mobility Card (NCMC) &amp; Unified Transit Gateway</p>
+                </div>
+            </div>
+
+            <!-- Header Quick Controls & Auth Status -->
+            <div class="flex items-center gap-3">
+                <!-- Audit Ledger Quick Access -->
+                <button onclick="openAuditLedgerModal()" class="hidden md:flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 px-3 py-1.5 rounded-xl font-bold text-xs shadow-2xs transition-all">
+                    <span class="material-symbols-outlined text-[16px] text-slate-600">enhanced_encryption</span>
+                    <span>Audit Ledger</span>
+                </button>
+
+                <!-- Wallet Pill -->
+                <div onclick="switchTab('tab-wallet')" class="cursor-pointer hidden sm:flex items-center gap-2 bg-slate-900 text-white px-3.5 py-1.5 rounded-xl font-mono text-xs shadow-xs hover:bg-slate-800 transition-all">
+                    <span class="material-symbols-outlined text-amber-400 text-[18px]">account_balance_wallet</span>
+                    <span id="navWalletBalance" class="font-bold">₹2,500.00</span>
+                </div>
+
+                <!-- User Account Container -->
+                <div id="navUserContainer">
+                    <button onclick="openLoginModal()" class="bg-primary hover:bg-primary-container text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm transition-all flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-[18px]">account_circle</span>
+                        <span>Login / Register</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Formal Tab Bar -->
+        <div class="bg-slate-100/80 border-t border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 flex items-center gap-1 sm:gap-2 overflow-x-auto py-2 scrollbar-none font-bold text-xs">
+                <button onclick="switchTab('tab-planner')" id="btn-tab-planner" class="tab-btn bg-primary text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">travel_explore</span>
+                    <span>Journey Planner</span>
+                </button>
+                <button onclick="switchTab('tab-expenses')" id="btn-tab-expenses" class="tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">analytics</span>
+                    <span>Daily Expenses &amp; Track</span>
+                </button>
+                <button onclick="switchTab('tab-history')" id="btn-tab-history" class="tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">confirmation_number</span>
+                    <span>My Journeys &amp; Passes</span>
+                </button>
+                <button onclick="switchTab('tab-wallet')" id="btn-tab-wallet" class="tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">account_balance_wallet</span>
+                    <span>Wallet, Cards &amp; EMI</span>
+                </button>
+                <button onclick="switchTab('tab-tourism')" id="btn-tab-tourism" class="tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">account_balance</span>
+                    <span>ASI Smart Tourism</span>
+                </button>
+                <button onclick="switchTab('tab-kyc')" id="btn-tab-kyc" class="tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0">
+                    <span class="material-symbols-outlined text-[18px]">badge</span>
+                    <span>e-KYC &amp; Yatri Card</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-6">
+
+        <!-- Emergency SOS Global Banner -->
+        <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-2xl flex items-center justify-between shadow-2xs">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-full bg-red-600 text-white flex items-center justify-center font-bold sos-glow">
+                    <span class="material-symbols-outlined text-[24px]">sos</span>
+                </div>
+                <div>
+                    <h4 class="font-extrabold text-xs sm:text-sm text-red-950">National Tourist &amp; Passenger Emergency SOS</h4>
+                    <p class="text-[11px] text-red-700 font-medium">1-Tap Emergency Broadcast with Live GPS &amp; PCR Legal Grant</p>
+                </div>
+            </div>
+            <button onclick="triggerEmergencySOS()" class="bg-red-600 hover:bg-red-700 text-white font-extrabold px-4 py-2 rounded-xl text-xs shadow-md transition-all">
+                Trigger Emergency SOS
+            </button>
+        </div>
+
+        <!-- ================= TAB 1: JOURNEY PLANNER & MULTI-MODAL SEARCH ================= -->
+        <section id="tab-planner" class="tab-content active-tab space-y-6">
+            <div class="bg-white border border-slate-200 rounded-3xl p-6 sm:p-8 shadow-xs">
+                <div class="flex items-center justify-between mb-6">
+                    <div>
+                        <span class="text-[11px] uppercase font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full tracking-wider">Unified Indian Transit Engine</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Book Railways, SRTC Buses, Metros &amp; Cabs</h2>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-[36px]">map</span>
+                </div>
+
+                <!-- Transport Mode Selector Tabs -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+                    <button onclick="selectTransportMode(this, 'Train')" class="mode-btn bg-primary text-white p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs shadow-xs">
+                        <span class="material-symbols-outlined text-[28px] mb-1">directions_subway</span>
+                        <span>Indian Railways</span>
+                    </button>
+                    <button onclick="selectTransportMode(this, 'Bus')" class="mode-btn bg-slate-100 hover:bg-slate-200 text-slate-800 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs">
+                        <span class="material-symbols-outlined text-[28px] mb-1">directions_bus</span>
+                        <span>State SRTC Buses</span>
+                    </button>
+                    <button onclick="selectTransportMode(this, 'Metro')" class="mode-btn bg-slate-100 hover:bg-slate-200 text-slate-800 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs">
+                        <span class="material-symbols-outlined text-[28px] mb-1">tram</span>
+                        <span>Metro Rail Corporations</span>
+                    </button>
+                    <button onclick="selectTransportMode(this, 'Cab')" class="mode-btn bg-slate-100 hover:bg-slate-200 text-slate-800 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs">
+                        <span class="material-symbols-outlined text-[28px] mb-1">local_taxi</span>
+                        <span>Bharat Cab / Yatri Sathi</span>
+                    </button>
+                </div>
+
+                <!-- STRUCTURED BUS SRTC REGIONAL SELECTOR (Visible when Bus selected) -->
+                <div id="srtcFilterSection" class="hidden mb-6 p-4 bg-slate-50 border border-slate-200 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold uppercase text-slate-700 tracking-wider flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-primary text-[18px]">directions_bus</span>
+                            <span>Major State Road Transport Corporations (SRTCs across India)</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                        <button onclick="filterSRTCOperator(this, 'All')" class="srtc-chip bg-primary text-white px-3.5 py-1.5 rounded-xl shrink-0">All Corporations</button>
+                        <button onclick="filterSRTCOperator(this, 'South')" class="srtc-chip bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3.5 py-1.5 rounded-xl shrink-0">
+                            🌴 South (KSRTC, BMTC, APSRTC, TGSRTC, Kerala SRTC, SETC/TNSTC)
+                        </button>
+                        <button onclick="filterSRTCOperator(this, 'North')" class="srtc-chip bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3.5 py-1.5 rounded-xl shrink-0">
+                            🏔️ North (UPSRTC, HRTC, PRTC, J&amp;K SRTC)
+                        </button>
+                        <button onclick="filterSRTCOperator(this, 'WestCentral')" class="srtc-chip bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3.5 py-1.5 rounded-xl shrink-0">
+                            🏰 West &amp; Central (MSRTC ST, GSRTC)
+                        </button>
+                        <button onclick="filterSRTCOperator(this, 'EastNorthEast')" class="srtc-chip bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3.5 py-1.5 rounded-xl shrink-0">
+                            🌊 East &amp; NE (WBTC/SBSTC/NBSTC, OSRTC, BSRTC, ASTC, MTC)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STRUCTURED METRO RAIL CORPORATION SELECTOR (Visible when Metro selected) -->
+                <div id="metroFilterSection" class="hidden mb-6 p-4 bg-indigo-50/50 border border-indigo-100 rounded-2xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <span class="text-xs font-extrabold uppercase text-indigo-950 tracking-wider flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-indigo-700 text-[18px]">subway</span>
+                            <span>Indian Metro Rail Corporations &amp; High-Speed Urban Rail</span>
+                        </span>
+                    </div>
+                    <div class="flex items-center gap-2 overflow-x-auto pb-1 scrollbar-none text-xs font-bold">
+                        <button onclick="filterMetroAgency(this, 'All')" class="metro-chip bg-indigo-900 text-white px-3.5 py-1.5 rounded-xl shrink-0">All Metro Networks</button>
+                        <button onclick="filterMetroAgency(this, 'DMRC')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">DMRC (Delhi)</button>
+                        <button onclick="filterMetroAgency(this, 'MAHA')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">Maha-Metro (Nagpur/Pune)</button>
+                        <button onclick="filterMetroAgency(this, 'UPMRC')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">UPMRC (Lucknow/Kanpur/Agra)</button>
+                        <button onclick="filterMetroAgency(this, 'KMRCL')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">KMRCL (Kolkata)</button>
+                        <button onclick="filterMetroAgency(this, 'BMRCL')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">BMRCL Namma Metro (Bengaluru)</button>
+                        <button onclick="filterMetroAgency(this, 'CMRL')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">CMRL (Chennai)</button>
+                        <button onclick="filterMetroAgency(this, 'KMRL')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">KMRL (Kochi &amp; Water Metro)</button>
+                        <button onclick="filterMetroAgency(this, 'GMRC')" class="metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0">GMRC (Gujarat)</button>
+                    </div>
+                </div>
+
+                <!-- Input Route Fields -->
+                <div class="grid sm:grid-cols-12 gap-4 items-end">
+                    <div class="sm:col-span-5">
+                        <label class="text-[11px] font-bold uppercase text-slate-500 tracking-wider block mb-1.5">From Origin / Boarding Station</label>
+                        <input id="fromInput" type="text" value="Howrah Station" class="w-full h-12 px-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary text-sm font-semibold" />
+                    </div>
+                    <div class="sm:col-span-5">
+                        <label class="text-[11px] font-bold uppercase text-slate-500 tracking-wider block mb-1.5">To Destination / Terminal</label>
+                        <input id="toInput" type="text" value="Victoria Memorial" class="w-full h-12 px-4 rounded-xl border border-slate-300 bg-slate-50 focus:bg-white focus:border-primary text-sm font-semibold" />
+                    </div>
+                    <div class="sm:col-span-2">
+                        <button onclick="executeJourneySearch()" class="w-full h-12 bg-primary hover:bg-primary-container text-white font-bold rounded-xl text-xs flex items-center justify-center gap-1.5 shadow-md transition-all">
+                            <span class="material-symbols-outlined text-[18px]">search</span>
+                            <span>Search Journeys</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Search Results Display -->
+            <div id="searchResultsSection" class="hidden">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 id="searchResultTitle" class="text-xl font-bold text-slate-900">Available Options</h3>
+                    <span id="searchResultCount" class="text-xs font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full"></span>
+                </div>
+                <div id="searchResultsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 2: DAILY EXPENSES & ANALYTICS ================= -->
+        <section id="tab-expenses" class="tab-content space-y-6">
+            <div class="flex items-center justify-between">
+                <div>
+                    <span class="text-[11px] uppercase font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full tracking-wider">Financial Transparency</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Daily Travel Expenses &amp; Audit Tracker</h2>
+                </div>
+                <button onclick="fetchExpenseAnalytics()" class="bg-slate-100 text-slate-700 font-bold text-xs px-3.5 py-2 rounded-xl border border-slate-300 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">refresh</span>
+                    <span>Sync Analytics</span>
+                </button>
+            </div>
+
+            <!-- Spend Cards -->
+            <div class="grid sm:grid-cols-3 gap-5">
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-2xs">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Today's Travel Spend</span>
+                    <h3 id="spendToday" class="text-3xl font-extrabold font-mono text-slate-900 mt-3">₹0.00</h3>
+                    <p class="text-[11px] text-emerald-600 font-bold mt-1">Live Auto Debit Verified</p>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-2xs">
+                    <span class="text-xs font-bold text-slate-500 uppercase">This Week's Total Spend</span>
+                    <h3 id="spendWeek" class="text-3xl font-extrabold font-mono text-indigo-900 mt-3">₹0.00</h3>
+                    <p class="text-[11px] text-slate-500 font-medium mt-1">Across Metros, SRTCs &amp; Cabs</p>
+                </div>
+                <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-2xs">
+                    <span class="text-xs font-bold text-slate-500 uppercase">Monthly Travel Budget</span>
+                    <h3 id="spendMonth" class="text-3xl font-extrabold font-mono text-slate-900 mt-3">₹0.00</h3>
+                    <p class="text-[11px] text-amber-600 font-bold mt-1">Within Citizen Limit (₹30,000)</p>
+                </div>
+            </div>
+
+            <!-- Category Spend Progress Bars -->
+            <div class="bg-white border border-slate-200 p-7 rounded-3xl shadow-xs space-y-4">
+                <h3 class="font-extrabold text-base text-slate-900">Spend Distribution by Transport Mode</h3>
+                <div id="categoryBreakdownContainer" class="space-y-3 text-xs font-bold text-slate-700">
+                    <!-- Pre-populated via JS -->
+                </div>
+            </div>
+
+            <!-- Daily Expense Transaction Log -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-7 shadow-xs">
+                <h3 class="font-extrabold text-base text-slate-900 mb-4">Detailed Daily Expense Log</h3>
+                <div id="expenseLogList" class="space-y-2.5 font-mono text-xs">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 3: MY JOURNEYS & CATEGORY FILTER ================= -->
+        <section id="tab-history" class="tab-content space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <span class="text-[11px] uppercase font-bold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full tracking-wider">Journey Management</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">My Booked Journeys &amp; Digital QR Passes</h2>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex items-center gap-1.5 bg-slate-100 p-1.5 rounded-2xl font-bold text-xs overflow-x-auto">
+                    <button onclick="filterJourneysCategory(this, 'All')" class="cat-filter-btn bg-white text-primary px-3 py-1.5 rounded-xl shadow-2xs">All</button>
+                    <button onclick="filterJourneysCategory(this, 'Cab')" class="cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white">Cabs &amp; Auto</button>
+                    <button onclick="filterJourneysCategory(this, 'Train')" class="cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white">Trains</button>
+                    <button onclick="filterJourneysCategory(this, 'Metro')" class="cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white">Metros</button>
+                    <button onclick="filterJourneysCategory(this, 'Bus')" class="cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white">SRTC Buses</button>
+                    <button onclick="filterJourneysCategory(this, 'Monument')" class="cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white">ASI Passes</button>
+                </div>
+            </div>
+
+            <div id="ticketsListContainer" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div class="col-span-full bg-white border border-slate-200 p-8 rounded-3xl text-center text-slate-500 font-bold">
+                    Loading your verified journey history...
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 4: WALLET, SAVED CARDS & FLEXIBLE EMI HUB ================= -->
+        <section id="tab-wallet" class="tab-content space-y-8">
+            <div class="flex items-center justify-between mb-2">
+                <div>
+                    <span class="text-[11px] uppercase font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full tracking-wider">NCMC Citizen Account Hub</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Transit Fare Wallet, Saved Cards &amp; Flexible EMI</h2>
+                </div>
+                <button onclick="fetchWalletBalance(); fetchSavedPaymentCards();" class="text-xs font-bold bg-slate-100 px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[16px]">sync</span>
+                    <span>Sync Account</span>
+                </button>
+            </div>
+
+            <!-- Top Row: Wallet Balance + Transit Check-in System (Dynamic QR & Physical Card Tap) -->
+            <div class="grid md:grid-cols-12 gap-6">
+                <!-- Wallet Balance Card -->
+                <div class="md:col-span-5 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-3xl p-7 shadow-lg flex flex-col justify-between">
+                    <div>
+                        <div class="flex justify-between items-start">
+                            <span class="text-xs uppercase font-bold text-slate-400">BHARAT YATRI WALLET</span>
+                            <span class="material-symbols-outlined text-amber-400">account_balance_wallet</span>
+                        </div>
+                        <h3 id="tabWalletBalanceDisplay" class="text-4xl font-extrabold font-mono mt-4">₹2,500.00</h3>
+                        <p class="text-xs text-slate-400 mt-1">NCMC Auto Debit Active · Interoperable nationwide</p>
+                    </div>
+
+                    <div class="mt-8 pt-4 border-t border-slate-800 flex gap-3">
+                        <button onclick="topupWallet(500)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1 shadow-md">
+                            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+                            <span>+ ₹500 Top-Up</span>
+                        </button>
+                        <button onclick="topupWallet(1000)" class="flex-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 rounded-xl text-xs transition-all flex items-center justify-center gap-1 shadow-md">
+                            <span class="material-symbols-outlined text-[16px]">add_circle</span>
+                            <span>+ ₹1,000 Top-Up</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- TRANSIT CHECK-IN TERMINAL SYSTEM (Dynamic QR & Physical Card Tap) -->
+                <div class="md:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 shadow-xs">
+                    <div class="flex items-center justify-between mb-4">
+                        <div>
+                            <h3 class="font-extrabold text-lg text-slate-900">NCMC Gate Check-in Terminal</h3>
+                            <p class="text-xs text-slate-500">Tap-in &amp; Tap-out turnstile validator with dynamic QR code or physical smart card</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-800 border border-emerald-300 text-[10px] uppercase font-bold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <span class="w-2 h-2 rounded-full bg-emerald-600 animate-ping"></span>
+                            <span>Gate Online</span>
+                        </span>
+                    </div>
+
+                    <!-- Check-in Method Selector Toggle -->
+                    <div class="grid grid-cols-2 gap-2 mb-4 p-1 bg-slate-100 rounded-2xl">
+                        <button onclick="selectCheckinMethod('QR')" id="btn-checkin-qr" class="py-2.5 rounded-xl font-bold text-xs bg-white text-primary shadow-2xs flex items-center justify-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-[18px]">qr_code_scanner</span>
+                            <span>Dynamic QR Code</span>
+                        </button>
+                        <button onclick="selectCheckinMethod('PhysicalCard')" id="btn-checkin-card" class="py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-[18px]">contactless</span>
+                            <span>Physical NCMC Card</span>
+                        </button>
+                    </div>
+
+                    <!-- Dynamic QR Code Container -->
+                    <div id="checkinQRContainer" class="p-5 bg-slate-50 border border-slate-200 rounded-2xl mb-4 text-center">
+                        <div class="relative w-36 h-36 mx-auto bg-white p-3 rounded-xl border border-slate-300 shadow-sm flex flex-col items-center justify-center overflow-hidden mb-3">
+                            <div class="qr-scanner-line"></div>
+                            <!-- Dynamic QR Code SVG Graphic -->
+                            <svg viewBox="0 0 100 100" class="w-full h-full text-slate-900 fill-current">
+                                <path d="M0,0 h30 v30 h-30 z M5,5 v20 h20 v-20 z M10,10 h10 v10 h-10 z" />
+                                <path d="M70,0 h30 v30 h-30 z M75,5 v20 h20 v-20 z M80,10 h10 v10 h-10 z" />
+                                <path d="M0,70 h30 v30 h-30 z M5,75 v20 h20 v-20 z M10,80 h10 v10 h-10 z" />
+                                <path d="M35,5 h10 v10 h-10 z M50,5 h15 v5 h-15 z M35,20 h25 v10 h-25 z" />
+                                <path d="M35,35 h30 v30 h-30 z M40,40 v20 h20 v-20 z M45,45 h10 v10 h-10 z" />
+                                <path d="M70,35 h25 v10 h-25 z M70,50 h10 v20 h-10 z M85,55 h10 v40 h-10 z" />
+                                <path d="M35,70 h20 v10 h-20 z M35,85 h30 v10 h-30 z M70,80 h10 v15 h-10 z" />
+                            </svg>
+                        </div>
+                        <div class="flex items-center justify-center gap-2 mb-1">
+                            <span class="text-xs font-bold text-slate-700 font-mono">Dynamic Encrypted QR</span>
+                            <span id="qrTimer" class="bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-mono font-bold px-2 py-0.5 rounded">Expires in 118s</span>
+                        </div>
+                        <p class="text-[11px] text-slate-500 font-medium">Scan this QR at Turnstile NFC Scanner or Bus Driver Console</p>
+                    </div>
+
+                    <!-- Physical Card Tap Container (Hidden by default) -->
+                    <div id="checkinCardContainer" class="hidden p-5 bg-gradient-to-br from-slate-900 to-indigo-950 text-white rounded-2xl mb-4 text-center relative overflow-hidden">
+                        <div class="flex items-center justify-between mb-3">
+                            <span class="text-[11px] uppercase font-bold text-amber-400 tracking-wider">Contactless Smart Card RFID Sensor</span>
+                            <span class="material-symbols-outlined text-white text-[24px]">contactless</span>
+                        </div>
+                        <div class="w-20 h-20 mx-auto rounded-full bg-white/10 border border-white/20 flex items-center justify-center mb-3 text-amber-400">
+                            <span class="material-symbols-outlined text-[40px] animate-pulse">credit_card</span>
+                        </div>
+                        <h4 class="font-bold text-sm text-white">Tap Physical NCMC Card on Reader</h4>
+                        <p class="text-[11px] text-slate-300 mt-1">Hold physical RuPay NCMC card within 4cm of turnstile reader</p>
+                    </div>
+
+                    <!-- Terminal Controls -->
+                    <div class="grid grid-cols-2 gap-3 mb-3">
+                        <button onclick="executeTapIn()" class="py-3 bg-primary hover:bg-primary-container text-white font-bold rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]">login</span>
+                            <span>Simulate Tap-In Entry</span>
+                        </button>
+                        <button onclick="executeTapOut()" class="py-3 bg-emerald-700 hover:bg-emerald-800 text-white font-bold rounded-xl text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]">logout</span>
+                            <span>Simulate Tap-Out Exit</span>
+                        </button>
+                    </div>
+
+                    <div id="simLog" class="p-3 bg-slate-50 border border-slate-200 rounded-xl text-xs font-mono text-slate-700 min-h-[44px] flex items-center">
+                        Gate Status: Turnstile Ready for NFC Smart Card or Dynamic QR...
+                    </div>
+                </div>
+            </div>
+
+            <!-- SAVED CREDIT CARDS & DEBIT CARDS MANAGEMENT SECTION -->
+            <div class="bg-white border border-slate-200 rounded-3xl p-7 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                    <div>
+                        <span class="text-[11px] uppercase font-bold text-indigo-700 bg-indigo-100 px-3 py-1 rounded-full tracking-wider">Citizen Card Vault</span>
+                        <h3 class="text-2xl font-extrabold text-slate-900 mt-2">Saved Credit Cards &amp; Debit Cards</h3>
+                        <p class="text-xs text-slate-500">Manage saved payment cards for direct fare payment, wallet auto-topups, &amp; EMI repayments</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button onclick="openOrderPhysicalModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold px-4 py-2.5 rounded-xl text-xs border border-slate-300 flex items-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-[18px] text-amber-600">credit_card</span>
+                            <span>Order Physical NCMC Card</span>
+                        </button>
+                        <button onclick="openAddCardModal()" class="bg-primary hover:bg-primary-container text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md flex items-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-[18px]">add_card</span>
+                            <span>+ Add Credit / Debit Card</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="savedCardsGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Loaded via JS -->
+                </div>
+            </div>
+
+            <!-- TRAVEL CREDIT & FLEXIBLE EMI HUB -->
+            <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-blue-950 text-white rounded-3xl p-8 shadow-xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-6">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-300 bg-white/10 border border-white/20 px-3 py-1 rounded-full">Government Mobility Credit</span>
+                        <h2 class="text-3xl font-extrabold mt-3">Travel Now, Pay via Easy EMIs</h2>
+                        <p class="text-xs text-blue-200 mt-1">Disburse travel credit up to ₹30,000 with 0% interest citizen promo</p>
+                    </div>
+                    <div class="flex items-center gap-2 bg-white/10 p-2 rounded-2xl border border-white/10 font-mono text-xs">
+                        <span class="text-slate-300">Approved Credit Limit:</span>
+                        <span class="text-emerald-400 font-extrabold text-sm">₹30,000.00</span>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-12 gap-8 items-start">
+                    <!-- EMI Calculator Form -->
+                    <div class="md:col-span-6 bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 space-y-4">
+                        <h4 class="font-extrabold text-sm uppercase text-amber-300 flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-[18px]">calculate</span>
+                            <span>Interactive EMI Calculator</span>
+                        </h4>
+
+                        <div>
+                            <label class="text-[11px] font-bold text-slate-300 uppercase block mb-1">Select Credit Disbursal Amount</label>
+                            <select id="emiAmountSelect" onchange="calculateEMIPayable()" class="w-full h-11 rounded-xl bg-slate-900 border border-slate-700 text-white text-xs font-mono font-bold px-3">
+                                <option value="3000">₹3,000 (Short Trip Pass)</option>
+                                <option value="6000" selected>₹6,000 (Monthly Commute Pass)</option>
+                                <option value="12000">₹12,000 (State Express Annual Pass)</option>
+                                <option value="24000">₹24,000 (Intercity Family Tour Credit)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="text-[11px] font-bold text-slate-300 uppercase block mb-1">Repayment Tenure (Months)</label>
+                            <div class="grid grid-cols-4 gap-2 font-bold text-xs">
+                                <button onclick="selectTenure(3)" id="tenure-3" class="tenure-btn py-2 bg-white/20 text-white rounded-xl text-center">3 Mo</button>
+                                <button onclick="selectTenure(6)" id="tenure-6" class="tenure-btn py-2 bg-amber-400 text-slate-950 rounded-xl text-center">6 Mo</button>
+                                <button onclick="selectTenure(9)" id="tenure-9" class="tenure-btn py-2 bg-white/20 text-white rounded-xl text-center">9 Mo</button>
+                                <button onclick="selectTenure(12)" id="tenure-12" class="tenure-btn py-2 bg-white/20 text-white rounded-xl text-center">12 Mo</button>
+                            </div>
+                        </div>
+
+                        <div class="p-4 bg-white/10 rounded-xl border border-white/10 flex justify-between items-center font-mono text-xs">
+                            <div>
+                                <span class="text-slate-300 block text-[10px] uppercase">Calculated Monthly EMI</span>
+                                <span id="calcMonthlyEMI" class="text-2xl font-extrabold text-amber-300">₹1,000.00 / mo</span>
+                            </div>
+                            <span class="bg-emerald-400/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-bold px-2.5 py-1 rounded-md">0% Interest Promo</span>
+                        </div>
+
+                        <button onclick="applyEMICreditLoan()" class="w-full py-3.5 bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold rounded-xl text-xs shadow-md transition-all">
+                            Disburse Credit to Wallet with Selected EMI Plan
+                        </button>
+                    </div>
+
+                    <!-- Active EMI Schedule & Repayment -->
+                    <div class="md:col-span-6 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h4 class="font-extrabold text-sm uppercase text-amber-300 flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[18px]">event_repeat</span>
+                                <span>Active EMI Installments</span>
+                            </h4>
+                            <button onclick="fetchEmiInstallments()" class="text-xs font-bold text-blue-300 hover:underline">Refresh Schedule</button>
+                        </div>
+
+                        <div id="emiScheduleContainer" class="space-y-2.5 max-h-72 overflow-y-auto pr-1">
+                            <p class="text-xs text-blue-200">Loading EMI Schedule...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= TAB 5: ASI SMART TOURISM ================= -->
+        <section id="tab-tourism" class="tab-content space-y-6">
+            <div class="flex items-center justify-between mb-4">
+                <div>
+                    <span class="text-[11px] uppercase font-bold text-amber-800 bg-amber-100 px-3 py-1 rounded-full tracking-wider">ASI Heritage Integration</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-2">Smart Tourism Heritage Monument Explorer</h2>
+                </div>
+                <button onclick="fetchMonuments()" class="text-xs font-bold text-primary flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[16px]">refresh</span>
+                    <span>Reload Monuments</span>
+                </button>
+            </div>
+
+            <div id="monumentsGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Loaded via JS -->
+            </div>
+        </section>
+
+        <!-- ================= TAB 6: e-KYC & YATRI CARD VAULT ================= -->
+        <section id="tab-kyc" class="tab-content space-y-8">
+            <div class="text-center max-w-2xl mx-auto">
+                <span class="text-[11px] uppercase font-bold text-primary bg-primary-fixed px-3 py-1 rounded-full tracking-wider">Citizen Identity Vault</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Aadhaar &amp; PAN e-KYC Verification</h2>
+                <p class="text-xs text-slate-500 mt-1">Verify your 12-digit Aadhaar and 10-digit PAN to unlock your digital NCMC Yatri Card.</p>
+            </div>
+
+            <!-- Verification Card -->
+            <div class="max-w-2xl mx-auto bg-white border border-slate-200 rounded-3xl p-7 shadow-xs">
+                <div class="flex items-center justify-between mb-4">
+                    <h3 class="font-extrabold text-lg text-slate-900">Government Credentials Verification</h3>
+                    <span id="kycStatusBadge" class="text-xs font-bold text-amber-700 bg-amber-100 px-3 py-1 rounded-full">Pending Verification</span>
+                </div>
+
+                <div class="space-y-4">
+                    <div>
+                        <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Aadhaar Number (12 Digits)</label>
+                        <input id="aadhaarInput" type="text" maxlength="14" placeholder="1234 5678 9012" value="9876 5432 1098" class="w-full h-12 px-4 rounded-xl border border-slate-300 font-mono text-sm font-semibold" />
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">PAN Card Number (10 Characters)</label>
+                        <input id="panInput" type="text" maxlength="10" placeholder="ABCDE1234F" value="ABCDE1234F" class="w-full h-12 px-4 rounded-xl border border-slate-300 font-mono text-sm font-semibold uppercase" />
+                    </div>
+
+                    <button onclick="handleAadhaarKYCAction()" class="w-full h-12 bg-primary hover:bg-primary-container text-white font-bold rounded-xl text-sm shadow-md transition-all">
+                        Verify Aadhaar &amp; PAN e-KYC
+                    </button>
+                </div>
+            </div>
+
+            <!-- Digital Yatri Card Showcase -->
+            <div class="max-w-4xl mx-auto bg-white border border-slate-200 rounded-3xl p-8 shadow-xs grid md:grid-cols-12 gap-8 items-center">
+                <div class="md:col-span-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-orange-700 bg-orange-100 px-3 py-1 rounded-full">Smart Mobility Card</span>
+                    <h3 class="text-2xl font-extrabold text-slate-900 mt-3">One Yatri Card.<br />All Indian Transit Systems.</h3>
+                    <p class="text-xs text-slate-500 mt-2 leading-relaxed">Interoperable National Common Mobility Card compliant with NPCI standards.</p>
+                    <div class="flex gap-3 mt-6">
+                        <button onclick="requestYatriCard('Virtual')" class="bg-primary text-white font-bold px-5 py-3 rounded-xl text-xs shadow-md">
+                            Issue Instant Virtual Yatri Card
+                        </button>
+                        <button onclick="openOrderPhysicalModal()" class="bg-slate-900 text-white font-bold px-5 py-3 rounded-xl text-xs shadow-md">
+                            Order Physical NCMC Card
+                        </button>
+                    </div>
+                </div>
+
+                <div class="md:col-span-6 flex justify-center">
+                    <div class="w-full max-w-md aspect-[1.586] yatri-card-gradient rounded-2xl p-6 text-white shadow-xl flex flex-col justify-between">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-extrabold tracking-widest uppercase">BHARAT YATRI</span>
+                            <span class="material-symbols-outlined">contactless</span>
+                        </div>
+                        <div>
+                            <p id="displayCardNumber" class="text-xl font-mono font-bold tracking-widest">•••• •••• •••• 2048</p>
+                        </div>
+                        <div class="flex justify-between items-end">
+                            <span id="displayCardHolder" class="text-xs font-bold uppercase">VERIFIED CITIZEN</span>
+                            <span id="displayCardTypeBadge" class="text-[10px] font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-md">VIRTUAL NCMC</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL 1: ADD CREDIT / DEBIT CARD -->
+    <div id="addCardModal" class="modal fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+            <button onclick="closeAddCardModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Add Credit or Debit Card</h3>
+            <p class="text-xs text-slate-500 mb-4">Save RuPay, Visa, Mastercard, or Amex card to your citizen vault.</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Issuing Bank Name</label>
+                    <input id="addBankInput" type="text" placeholder="State Bank of India / HDFC Bank" value="State Bank of India" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-semibold text-xs" />
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Card Type</label>
+                    <select id="addCardTypeSelect" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-bold text-xs bg-slate-50">
+                        <option value="Credit">Credit Card</option>
+                        <option value="Debit">Debit Card</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">16-Digit Card Number</label>
+                    <input id="addCardNumInput" type="text" maxlength="19" placeholder="4532 8901 2345 6789" value="4532 8901 2345 6789" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-mono text-xs font-semibold" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Expiry (MM/YY)</label>
+                        <input id="addCardExpiryInput" type="text" placeholder="08/28" value="08/28" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-mono text-xs font-semibold" />
+                    </div>
+                    <div>
+                        <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Cardholder Name</label>
+                        <input id="addCardHolderInput" type="text" value="Yatri Citizen" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-xs font-semibold" />
+                    </div>
+                </div>
+                <button onclick="submitAddPaymentCard()" class="w-full h-12 bg-primary text-white font-bold rounded-xl text-sm shadow-md transition-all">
+                    Save Card to Vault
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ORDER PHYSICAL NCMC CARD -->
+    <div id="orderPhysicalModal" class="modal fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+            <button onclick="closeOrderPhysicalModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-2 mb-1">
+                <span class="material-symbols-outlined text-amber-600 text-[24px]">credit_card</span>
+                <h3 class="text-2xl font-extrabold text-slate-900">Order Physical NCMC Card</h3>
+            </div>
+            <p class="text-xs text-slate-500 mb-4">Official chip-enabled contactless RuPay smart card delivered via Speed Post (₹150 fee).</p>
+            
+            <div class="space-y-4">
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Embossed Name on Card</label>
+                    <input id="physNameInput" type="text" value="YATRI CITIZEN" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-mono uppercase text-xs font-bold" />
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Delivery Address</label>
+                    <textarea id="physAddressInput" rows="2" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-semibold">Flat 4B, Central Avenue, Park Street, Kolkata</textarea>
+                </div>
+                <div>
+                    <label class="text-[11px] font-bold uppercase text-slate-500 block mb-1">Pincode</label>
+                    <input id="physPincodeInput" type="text" value="700016" class="w-full h-11 px-4 rounded-xl border border-slate-300 font-mono text-xs font-bold" />
+                </div>
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-[11px] text-amber-900 font-bold">
+                    Issuance Fee: ₹150.00 (Debited from Yatri Wallet)
+                </div>
+                <button onclick="submitPhysicalCardOrder()" class="w-full h-12 bg-slate-900 text-white font-bold rounded-xl text-sm shadow-md transition-all">
+                    Confirm &amp; Dispatch Card
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: AUDIT LEDGER -->
+    <div id="auditModal" class="modal fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-7 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeAuditModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="flex items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-indigo-600 text-[32px]">enhanced_encryption</span>
+                <div>
+                    <h3 class="text-2xl font-extrabold text-slate-900">SHA-256 Chained Audit Ledger</h3>
+                    <p class="text-xs text-slate-500">Immutable transparency log recording system transactions</p>
+                </div>
+            </div>
+            <div id="auditLogList" class="mt-4 space-y-3 font-mono text-xs">
+                <!-- Loaded via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 4: LOGIN -->
+    <div id="loginModal" class="modal fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+            <button onclick="closeLoginModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Citizen Login</h3>
+            <p class="text-xs text-slate-500 mb-4">Enter your 10-digit mobile number for instant OTP verification.</p>
+            <div class="space-y-4">
+                <input id="loginMobileInput" type="tel" maxlength="10" placeholder="9876543210" value="9876543210" class="w-full h-12 px-4 rounded-xl border border-slate-300 font-semibold" />
+                <button onclick="requestLoginOtp()" class="w-full h-12 bg-primary text-white font-bold rounded-xl text-sm shadow-md">
+                    Send Verification OTP
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 5: OTP VERIFICATION -->
+    <div id="otpModal" class="modal fixed inset-0 z-50 bg-black/60 backdrop-blur-xs hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative text-center">
+            <button onclick="closeOtpModal()" class="absolute top-5 right-5 text-slate-400 hover:text-slate-700">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-1">Verify Mobile OTP</h3>
+            <p id="otpHintText" class="text-xs text-slate-500 mb-4"></p>
+            <input id="otpCodeInput" type="text" maxlength="6" value="123456" placeholder="123456" class="w-full h-14 border border-slate-300 rounded-xl text-center font-mono text-2xl tracking-[0.4em] font-extrabold mb-4" />
+            <button onclick="submitOtpVerification()" class="w-full h-12 bg-primary text-white font-bold rounded-xl text-sm">Verify &amp; Continue</button>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-2.5 transition-all opacity-0 pointer-events-none">
+        <span id="toastMsg" class="text-sm font-semibold">Notification</span>
+    </div>
+
+    <!-- APPLICATION LOGIC -->
+    <script>
+        let selectedMode = 'Train';
+        let currentSRTCFilter = 'All';
+        let currentMetroFilter = 'All';
+        let currentCheckinMethod = 'QR'; // 'QR' or 'PhysicalCard'
+        let selectedTenureMonths = 6;
+        let userToken = localStorage.getItem('bharat_token') || null;
+        let userMobile = localStorage.getItem('bharat_user_mobile') || null;
+        let currentTravelEventId = null;
+        let currentCategoryFilter = 'All';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkUserAuth();
+            fetchMonuments();
+            fetchWalletBalance();
+            fetchExpenseAnalytics();
+            fetchSavedPaymentCards();
+            calculateEMIPayable();
+        });
+
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active-tab'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = 'tab-btn bg-white hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0';
+            });
+            document.getElementById(tabId).classList.add('active-tab');
+            document.getElementById('btn-' + tabId).className = 'tab-btn bg-primary text-white px-4 py-2 rounded-xl flex items-center gap-2 transition-all shrink-0';
+
+            if (tabId === 'tab-history') fetchUserTickets();
+            if (tabId === 'tab-expenses') fetchExpenseAnalytics();
+            if (tabId === 'tab-wallet') {
+                fetchSavedPaymentCards();
+                fetchEmiInstallments();
+            }
+        }
+
+        function showToast(msg) {
+            const toastEl = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toastEl.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => toastEl.classList.add('opacity-0', 'pointer-events-none'), 3500);
+        }
+
+        function selectTransportMode(btn, mode) {
+            document.querySelectorAll('.mode-btn').forEach(b => b.className = 'mode-btn bg-slate-100 hover:bg-slate-200 text-slate-800 p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs');
+            btn.className = 'mode-btn bg-primary text-white p-4 rounded-2xl flex flex-col items-center justify-center font-bold text-xs shadow-xs';
+            selectedMode = mode;
+
+            const srtcSection = document.getElementById('srtcFilterSection');
+            const metroSection = document.getElementById('metroFilterSection');
+
+            if (mode === 'Bus') {
+                srtcSection.classList.remove('hidden');
+                metroSection.classList.add('hidden');
+            } else if (mode === 'Metro') {
+                metroSection.classList.remove('hidden');
+                srtcSection.classList.add('hidden');
+            } else {
+                srtcSection.classList.add('hidden');
+                metroSection.classList.add('hidden');
+            }
+            executeJourneySearch();
+        }
+
+        function filterSRTCOperator(btn, region) {
+            document.querySelectorAll('.srtc-chip').forEach(b => b.className = 'srtc-chip bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 px-3.5 py-1.5 rounded-xl shrink-0');
+            btn.className = 'srtc-chip bg-primary text-white px-3.5 py-1.5 rounded-xl shrink-0';
+            currentSRTCFilter = region;
+            executeJourneySearch();
+        }
+
+        function filterMetroAgency(btn, agency) {
+            document.querySelectorAll('.metro-chip').forEach(b => b.className = 'metro-chip bg-white border border-indigo-200 text-indigo-900 hover:bg-indigo-100 px-3.5 py-1.5 rounded-xl shrink-0');
+            btn.className = 'metro-chip bg-indigo-900 text-white px-3.5 py-1.5 rounded-xl shrink-0';
+            currentMetroFilter = agency;
+            executeJourneySearch();
+        }
+
+        function executeJourneySearch() {
+            const from = document.getElementById('fromInput').value.trim();
+            const to = document.getElementById('toInput').value.trim();
+            let url = `/api/journeys/search?from_location=${encodeURIComponent(from)}&to_location=${encodeURIComponent(to)}&mode=${encodeURIComponent(selectedMode)}`;
+            
+            if (selectedMode === 'Bus' && currentSRTCFilter !== 'All') {
+                url += `&srtc_filter=${encodeURIComponent(currentSRTCFilter)}`;
+            } else if (selectedMode === 'Metro' && currentMetroFilter !== 'All') {
+                url += `&metro_filter=${encodeURIComponent(currentMetroFilter)}`;
+            }
+
+            fetch(url)
+                .then(res => res.json())
+                .then(data => {
+                    showToast(data.message);
+                    renderSearchResults(data.results, from, to);
+                });
+        }
+
+        function renderSearchResults(results, from, to) {
+            const section = document.getElementById('searchResultsSection');
+            const container = document.getElementById('searchResultsList');
+            section.classList.remove('hidden');
+            document.getElementById('searchResultTitle').textContent = `${selectedMode} Journeys: ${from} → ${to}`;
+            
+            if (!results || results.length === 0) {
+                container.innerHTML = `<div class="col-span-full bg-white border border-slate-200 p-8 rounded-3xl text-center text-slate-500 font-bold">No journeys found matching your search criteria.</div>`;
+                return;
+            }
+
+            container.innerHTML = results.map(item => `
+                <div class="bg-white border border-slate-200 p-5 rounded-2xl shadow-xs flex flex-col justify-between hover:border-primary transition-all">
+                    <div>
+                        <span class="text-[10px] font-bold uppercase text-primary bg-primary-fixed px-2.5 py-1 rounded-md">${item.badge}</span>
+                        <h4 class="font-extrabold text-base text-slate-900 mt-2">${item.operator}</h4>
+                        <p class="text-xs text-slate-500 mt-1">${item.dep} - ${item.arr} (${item.duration})</p>
+                    </div>
+                    <div class="flex justify-between items-center mt-5 pt-3 border-t border-slate-100">
+                        <span class="text-lg font-extrabold text-primary font-mono">${item.fare}</span>
+                        <button onclick="bookSelectedJourney('${item.from}', '${item.to}', '${item.mode}', '${item.operator}', '${item.fare}')" class="px-4 py-2 bg-primary hover:bg-primary-container text-white font-bold rounded-xl text-xs transition-all shadow-sm">
+                            Book Ticket
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function bookSelectedJourney(from, to, mode, operator, fare) {
+            if (!userToken) return openLoginModal();
+            fetch('/api/tickets', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ from_location: from, to_location: to, mode, operator, fare })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                showToast(data.message);
+                fetchUserTickets();
+                fetchWalletBalance();
+                fetchExpenseAnalytics();
+            });
+        }
+
+        function selectCheckinMethod(method) {
+            currentCheckinMethod = method;
+            const btnQR = document.getElementById('btn-checkin-qr');
+            const btnCard = document.getElementById('btn-checkin-card');
+            const qrBox = document.getElementById('checkinQRContainer');
+            const cardBox = document.getElementById('checkinCardContainer');
+
+            if (method === 'QR') {
+                btnQR.className = 'py-2.5 rounded-xl font-bold text-xs bg-white text-primary shadow-2xs flex items-center justify-center gap-1.5 transition-all';
+                btnCard.className = 'py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all';
+                qrBox.classList.remove('hidden');
+                cardBox.classList.add('hidden');
+            } else {
+                btnCard.className = 'py-2.5 rounded-xl font-bold text-xs bg-slate-900 text-white shadow-2xs flex items-center justify-center gap-1.5 transition-all';
+                btnQR.className = 'py-2.5 rounded-xl font-bold text-xs text-slate-600 hover:text-slate-900 flex items-center justify-center gap-1.5 transition-all';
+                cardBox.classList.remove('hidden');
+                qrBox.classList.add('hidden');
+            }
+        }
+
+        function executeTapIn() {
+            if (!userToken) return openLoginModal();
+            const mode = document.getElementById('simMode')?.value || 'Metro';
+            const route = document.getElementById('simRoute')?.value || 'Park Street Station';
+            fetch('/api/travel/tap-in', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ mode, route, method: currentCheckinMethod })
+            })
+            .then(res => res.json())
+            .then(data => {
+                currentTravelEventId = data.travel_event_id;
+                document.getElementById('simLog').textContent = `🟢 Turnstile Gate OPENED (${currentCheckinMethod}): ${data.message} [ID: #${currentTravelEventId}]`;
+                showToast(`Tap-In Entry via ${currentCheckinMethod} Successful!`);
+            });
+        }
+
+        function executeTapOut() {
+            if (!userToken || !currentTravelEventId) {
+                showToast('Please perform a Tap-In entry first!');
+                return;
+            }
+            fetch('/api/travel/tap-out', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ travel_event_id: currentTravelEventId, method: currentCheckinMethod })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                document.getElementById('simLog').textContent = `🔴 Turnstile Gate OPENED (${currentCheckinMethod}): ${data.message}`;
+                showToast(`Tap-Out Exit Complete! ₹${data.fare_debited} debited.`);
+                currentTravelEventId = null;
+                fetchWalletBalance();
+                fetchExpenseAnalytics();
+            });
+        }
+
+        function fetchWalletBalance() {
+            if (!userToken) return;
+            fetch('/api/wallet', { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.balance !== undefined) {
+                        const fmt = `₹${data.balance.toFixed(2)}`;
+                        document.getElementById('navWalletBalance').textContent = fmt;
+                        document.getElementById('tabWalletBalanceDisplay').textContent = fmt;
+                    }
+                });
+        }
+
+        function topupWallet(amt) {
+            if (!userToken) return openLoginModal();
+            fetch('/api/wallet/topup', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ amount: amt })
+            })
+            .then(res => res.json())
+            .then(data => {
+                showToast(data.message);
+                fetchWalletBalance();
+                fetchExpenseAnalytics();
+            });
+        }
+
+        function fetchSavedPaymentCards() {
+            if (!userToken) return;
+            fetch('/api/payment-cards', { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(cards => {
+                    const grid = document.getElementById('savedCardsGrid');
+                    if (!Array.isArray(cards) || cards.length === 0) {
+                        grid.innerHTML = '<div class="col-span-full p-6 bg-slate-50 border border-slate-200 rounded-2xl text-center font-bold text-slate-500 text-xs">No saved Credit or Debit cards found. Click "+ Add Credit / Debit Card" to save one.</div>';
+                        return;
+                    }
+
+                    grid.innerHTML = cards.map(c => {
+                        let bgGrad = 'rupay-card-gradient';
+                        if (c.network === 'Visa') bgGrad = 'visa-card-gradient';
+                        if (c.network === 'Mastercard') bgGrad = 'mastercard-card-gradient';
+
+                        return `
+                            <div class="aspect-[1.6] ${bgGrad} rounded-2xl p-5 text-white shadow-md flex flex-col justify-between relative group">
+                                <button onclick="deletePaymentCard(${c.id})" class="absolute top-4 right-4 opacity-0 group-hover:opacity-100 transition-opacity bg-black/40 hover:bg-red-600 p-1.5 rounded-lg text-white">
+                                    <span class="material-symbols-outlined text-[16px]">delete</span>
+                                </button>
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="font-extrabold text-xs uppercase tracking-wider block">${c.bank_name}</span>
+                                        <span class="text-[10px] text-slate-300 font-bold uppercase">${c.card_type} Card</span>
+                                    </div>
+                                    <span class="bg-white/20 border border-white/30 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">${c.network}</span>
+                                </div>
+                                <div>
+                                    <p class="font-mono text-lg font-bold tracking-widest">${c.card_number_masked}</p>
+                                </div>
+                                <div class="flex justify-between items-end text-[11px] font-bold">
+                                    <span class="uppercase">${c.holder_name}</span>
+                                    <span class="font-mono">${c.expiry}</span>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+                });
+        }
+
+        function openAddCardModal() { document.getElementById('addCardModal').classList.add('modal-active'); }
+        function closeAddCardModal() { document.getElementById('addCardModal').classList.remove('modal-active'); }
+
+        function submitAddPaymentCard() {
+            if (!userToken) return openLoginModal();
+            const bank_name = document.getElementById('addBankInput').value.trim();
+            const card_type = document.getElementById('addCardTypeSelect').value;
+            const card_number = document.getElementById('addCardNumInput').value.trim();
+            const expiry = document.getElementById('addCardExpiryInput').value.trim();
+            const holder_name = document.getElementById('addCardHolderInput').value.trim();
+
+            if (!bank_name || !card_number) return showToast('Please enter Bank Name and Card Number');
+
+            fetch('/api/payment-cards', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ bank_name, card_type, card_number, expiry, holder_name })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                showToast(data.message);
+                closeAddCardModal();
+                fetchSavedPaymentCards();
+            });
+        }
+
+        function deletePaymentCard(cardId) {
+            if (!userToken) return;
+            fetch(`/api/payment-cards/${cardId}`, {
+                method: 'DELETE',
+                headers: { 'Authorization': `Bearer ${userToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                showToast(data.message);
+                fetchSavedPaymentCards();
+            });
+        }
+
+        function openOrderPhysicalModal() { document.getElementById('orderPhysicalModal').classList.add('modal-active'); }
+        function closeOrderPhysicalModal() { document.getElementById('orderPhysicalModal').classList.remove('modal-active'); }
+
+        function submitPhysicalCardOrder() {
+            if (!userToken) return openLoginModal();
+            const name = document.getElementById('physNameInput').value.trim();
+            const addr = document.getElementById('physAddressInput').value.trim();
+            const pin = document.getElementById('physPincodeInput').value.trim();
+
+            fetch('/api/cards/physical/order', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ card_holder_name: name, delivery_address: addr, pin_code: pin })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                closeOrderPhysicalModal();
+                alert(`💳 PHYSICAL NCMC SMART CARD DISPATCHED!\n\n${data.message}\nCard Number: ${data.card_number}\nTracking Number: ${data.tracking_number}\nDelivery Estimate: ${data.delivery_est}`);
+                showToast('Physical Card Ordered Successfully!');
+                fetchWalletBalance();
+            });
+        }
+
+        function selectTenure(m) {
+            selectedTenureMonths = m;
+            document.querySelectorAll('.tenure-btn').forEach(b => b.className = 'tenure-btn py-2 bg-white/20 text-white rounded-xl text-center');
+            const targetBtn = document.getElementById(`tenure-${m}`);
+            if (targetBtn) targetBtn.className = 'tenure-btn py-2 bg-amber-400 text-slate-950 rounded-xl text-center font-extrabold';
+            calculateEMIPayable();
+        }
+
+        function calculateEMIPayable() {
+            const amt = parseFloat(document.getElementById('emiAmountSelect')?.value || 6000);
+            fetch('/api/credit/calculate-emi', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ amount: amt, tenure_months: selectedTenureMonths, interest_rate: 0.0 })
+            })
+            .then(res => res.json())
+            .then(data => {
+                const el = document.getElementById('calcMonthlyEMI');
+                if (el) el.textContent = `₹${data.monthly_emi.toFixed(2)} / mo`;
+            });
+        }
+
+        function applyEMICreditLoan() {
+            if (!userToken) return openLoginModal();
+            const amt = parseFloat(document.getElementById('emiAmountSelect').value);
+            fetch('/api/credit/apply', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ principal: amt, tenure_months: selectedTenureMonths })
+            })
+            .then(res => res.json())
+            .then(data => {
+                showToast(data.message);
+                fetchWalletBalance();
+                fetchEmiInstallments();
+            });
+        }
+
+        function fetchEmiInstallments() {
+            if (!userToken) return;
+            fetch('/api/credit/installments', { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(data => {
+                    const box = document.getElementById('emiScheduleContainer');
+                    if (!Array.isArray(data) || data.length === 0) {
+                        box.innerHTML = '<p class="text-xs text-blue-200">No active EMI loans found.</p>';
+                        return;
+                    }
+                    box.innerHTML = data.map(inst => `
+                        <div class="flex items-center justify-between p-3 rounded-xl bg-white/10 text-xs">
+                            <div>
+                                <span class="font-bold">EMI #${inst.id} · ₹${inst.amount}</span>
+                                <span class="block text-[10px] text-blue-200">Due: ${new Date(inst.due_date).toLocaleDateString()}</span>
+                            </div>
+                            ${inst.status === 'paid' ? 
+                                '<span class="text-emerald-300 font-bold bg-emerald-400/20 px-2.5 py-1 rounded">PAID ✓</span>' : 
+                                `<button onclick="payEmiInstallment(${inst.id})" class="px-3 py-1.5 bg-amber-400 hover:bg-amber-500 text-slate-900 font-extrabold rounded-lg text-xs transition-all shadow-sm">Pay ₹${inst.amount}</button>`
+                            }
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function payEmiInstallment(id) {
+            fetch(`/api/credit/installments/${id}/pay`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${userToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                showToast(data.message);
+                fetchWalletBalance();
+                fetchEmiInstallments();
+                fetchExpenseAnalytics();
+            });
+        }
+
+        function fetchExpenseAnalytics() {
+            if (!userToken) return;
+            fetch('/api/analytics/expense', { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) return;
+                    document.getElementById('spendToday').textContent = `₹${data.today_spend.toFixed(2)}`;
+                    document.getElementById('spendWeek').textContent = `₹${data.week_spend.toFixed(2)}`;
+                    document.getElementById('spendMonth').textContent = `₹${data.month_spend.toFixed(2)}`;
+
+                    const cats = data.categories || {};
+                    const total = Object.values(cats).reduce((a, b) => a + b, 0) || 1;
+                    const catContainer = document.getElementById('categoryBreakdownContainer');
+                    catContainer.innerHTML = Object.entries(cats).map(([k, v]) => {
+                        const pct = Math.round((v / total) * 100);
+                        return `
+                            <div>
+                                <div class="flex justify-between mb-1">
+                                    <span>${k} Spend</span>
+                                    <span>₹${v.toFixed(2)} (${pct}%)</span>
+                                </div>
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-primary h-full rounded-full" style="width: ${pct}%"></div>
+                                </div>
+                            </div>
+                        `;
+                    }).join('');
+
+                    const logsList = document.getElementById('expenseLogList');
+                    logsList.innerHTML = (data.logs || []).map(l => `
+                        <div class="flex justify-between items-center p-3 bg-slate-50 border border-slate-200 rounded-xl">
+                            <div>
+                                <span class="font-bold text-slate-900">[${l.category}] ${l.description}</span>
+                                <span class="block text-[10px] text-slate-400">${l.date}</span>
+                            </div>
+                            <span class="font-bold text-red-600">- ₹${l.amount.toFixed(2)}</span>
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function fetchMonuments() {
+            fetch('/api/tourism/monuments')
+                .then(res => res.json())
+                .then(data => {
+                    const grid = document.getElementById('monumentsGrid');
+                    grid.innerHTML = data.map(m => `
+                        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-xs flex flex-col justify-between">
+                            <div>
+                                <span class="material-symbols-outlined text-[32px] text-amber-600 mb-2">${m.image_symbol || 'castle'}</span>
+                                <h4 class="font-extrabold text-base text-slate-900">${m.name}</h4>
+                                <p class="text-xs text-slate-500">${m.city}, ${m.state}</p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+                                <span class="font-extrabold text-sm font-mono text-primary">₹${m.entry_fee}</span>
+                                <button onclick="bookMonumentTicket(${m.id})" class="px-3.5 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl text-xs transition-all shadow-2xs">
+                                    Book Pass
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                });
+        }
+
+        function bookMonumentTicket(id) {
+            if (!userToken) return openLoginModal();
+            fetch(`/api/tourism/monuments/${id}/book`, {
+                method: 'POST',
+                headers: { 'Authorization': `Bearer ${userToken}` }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                showToast(data.message);
+                fetchWalletBalance();
+                fetchUserTickets();
+                fetchExpenseAnalytics();
+            });
+        }
+
+        function triggerEmergencySOS() {
+            fetch('/api/safety/sos', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken || ''}` },
+                body: JSON.stringify({ lat: 22.5726, lng: 88.3639 })
+            })
+            .then(res => res.json())
+            .then(data => {
+                alert(`🚨 EMERGENCY SOS BROADCAST SENT!\n\n${data.message}\nCoordinates: 22.5726, 88.3639\nAccessGrant Issued: ${data.access_grant}`);
+                showToast('Emergency SOS Sent!');
+            });
+        }
+
+        function openAuditLedgerModal() {
+            fetch('/api/audit/logs')
+                .then(res => res.json())
+                .then(data => {
+                    const list = document.getElementById('auditLogList');
+                    list.innerHTML = data.logs.map(log => `
+                        <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1">
+                            <div class="flex justify-between items-center text-indigo-900 font-bold">
+                                <span>[${log.action}] Actor #${log.actor_id}</span>
+                                <span class="text-[10px] text-slate-500">${new Date(log.created_at).toLocaleTimeString()}</span>
+                            </div>
+                            <p class="text-[11px] text-slate-600">${log.reason}</p>
+                            <div class="text-[9px] text-slate-400 truncate">
+                                <span>SHA256: ${log.hash}</span>
+                            </div>
+                        </div>
+                    `).join('');
+                    document.getElementById('auditModal').classList.add('modal-active');
+                });
+        }
+
+        function closeAuditModal() { document.getElementById('auditModal').classList.remove('modal-active'); }
+
+        function checkUserAuth() {
+            if (!userToken) return renderLoggedOutNav();
+            fetch('/api/me', { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(data => {
+                    if (data.error) return logoutUser();
+                    userMobile = data.mobile;
+                    renderLoggedInNav(data);
+                    fetchUserTickets();
+                });
+        }
+
+        function renderLoggedInNav(data) {
+            const kycBadge = data.kyc_status === 'verified' ? 
+                '<span class="bg-emerald-100 text-emerald-800 border border-emerald-300 px-2 py-0.5 rounded text-[10px] font-bold">Verified Citizen ✓</span>' : 
+                '<span class="bg-amber-100 text-amber-800 border border-amber-300 px-2 py-0.5 rounded text-[10px] font-bold">e-KYC Pending</span>';
+
+            document.getElementById('navUserContainer').innerHTML = `
+                <div class="flex items-center gap-2">
+                    ${kycBadge}
+                    <span class="bg-slate-100 border border-slate-300 text-slate-800 px-3 py-1.5 rounded-xl font-bold text-xs">+91 ${data.mobile}</span>
+                    <button onclick="logoutUser()" class="text-slate-400 hover:text-red-600 transition-colors p-1">
+                        <span class="material-symbols-outlined text-[20px]">logout</span>
+                    </button>
+                </div>
+            `;
+
+            if (data.kyc_status === 'verified') {
+                const kycStatusEl = document.getElementById('kycStatusBadge');
+                if (kycStatusEl) {
+                    kycStatusEl.className = 'text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full';
+                    kycStatusEl.textContent = 'Verified Citizen ✓';
+                }
+            }
+        }
+
+        function renderLoggedOutNav() {
+            document.getElementById('navUserContainer').innerHTML = `
+                <button onclick="openLoginModal()" class="bg-primary text-white px-4 py-2 rounded-xl text-xs font-bold shadow-sm">
+                    Login / Register
+                </button>
+            `;
+        }
+
+        function openLoginModal() { document.getElementById('loginModal').classList.add('modal-active'); }
+        function closeLoginModal() { document.getElementById('loginModal').classList.remove('modal-active'); }
+
+        function requestLoginOtp() {
+            const mobile = document.getElementById('loginMobileInput').value.trim();
+            if (!mobile || mobile.length !== 10) return showToast('Enter 10-digit mobile number');
+            fetch('/api/auth/send-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mobile })
+            })
+            .then(res => res.json())
+            .then(data => {
+                closeLoginModal();
+                userMobile = mobile;
+                document.getElementById('otpHintText').textContent = `Demo Verification OTP is: ${data.demo_otp}`;
+                document.getElementById('otpModal').classList.add('modal-active');
+            });
+        }
+
+        function closeOtpModal() { document.getElementById('otpModal').classList.remove('modal-active'); }
+
+        function submitOtpVerification() {
+            const otp = document.getElementById('otpCodeInput').value.trim();
+            fetch('/api/auth/verify-otp', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ mobile: userMobile, otp })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                userToken = data.token;
+                localStorage.setItem('bharat_token', userToken);
+                closeOtpModal();
+                showToast('Authentication Successful!');
+                checkUserAuth();
+                fetchWalletBalance();
+                fetchExpenseAnalytics();
+                fetchSavedPaymentCards();
+            });
+        }
+
+        function logoutUser() {
+            userToken = null;
+            userMobile = null;
+            localStorage.removeItem('bharat_token');
+            renderLoggedOutNav();
+            showToast('Logged Out Successfully');
+        }
+
+        function handleAadhaarKYCAction() {
+            const aadhaarVal = document.getElementById('aadhaarInput').value;
+            const panVal = document.getElementById('panInput').value;
+            if (!userToken) return openLoginModal();
+            fetch('/api/kyc', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ aadhaar_number: aadhaarVal, pan_number: panVal })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.error) return showToast(data.error);
+                const badge = document.getElementById('kycStatusBadge');
+                badge.className = 'text-xs font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-3 py-1 rounded-full';
+                badge.textContent = 'Verified Citizen ✓';
+                showToast(data.message);
+                checkUserAuth();
+            });
+        }
+
+        function requestYatriCard(type) {
+            if (!userToken) return openLoginModal();
+            fetch('/api/cards', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${userToken}` },
+                body: JSON.stringify({ card_type: type })
+            })
+            .then(res => res.json())
+            .then(data => {
+                showToast(data.message);
+                document.getElementById('displayCardNumber').textContent = data.card_number;
+            });
+        }
+
+        function filterJourneysCategory(btn, mode) {
+            document.querySelectorAll('.cat-filter-btn').forEach(b => b.className = 'cat-filter-btn text-slate-600 px-3 py-1.5 rounded-xl hover:bg-white');
+            btn.className = 'cat-filter-btn bg-white text-primary px-3 py-1.5 rounded-xl shadow-2xs';
+            currentCategoryFilter = mode;
+            fetchUserTickets();
+        }
+
+        function fetchUserTickets() {
+            if (!userToken) return;
+            const url = currentCategoryFilter === 'All' ? '/api/tickets' : `/api/tickets?mode=${encodeURIComponent(currentCategoryFilter)}`;
+            fetch(url, { headers: { 'Authorization': `Bearer ${userToken}` } })
+                .then(res => res.json())
+                .then(data => {
+                    const container = document.getElementById('ticketsListContainer');
+                    if (!Array.isArray(data) || data.length === 0) {
+                        container.innerHTML = `<div class="col-span-full bg-white border border-slate-200 p-8 rounded-3xl text-center font-bold text-slate-500">No journeys found in category: ${currentCategoryFilter}</div>`;
+                        return;
+                    }
+                    container.innerHTML = data.map(ticket => `
+                        <div class="bg-white border border-slate-200 p-6 rounded-3xl shadow-xs flex flex-col justify-between space-y-4">
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <span class="text-[10px] font-bold uppercase bg-emerald-100 text-emerald-800 px-2.5 py-0.5 rounded-md">${ticket.status}</span>
+                                    <span class="text-xs font-mono font-bold text-primary">${ticket.pnr || 'PNR-883921'}</span>
+                                </div>
+                                <h4 class="font-extrabold text-base text-slate-900 mt-3">${ticket.from_location} → ${ticket.to_location}</h4>
+                                <p class="text-xs text-slate-500 font-semibold mt-1">${ticket.mode} · Operator: ${ticket.operator || 'National Transit'}</p>
+                            </div>
+                            <div class="pt-3 border-t border-slate-100 flex justify-between items-end">
+                                <div>
+                                    <span class="text-[10px] text-slate-400 block font-mono">Date: ${new Date(ticket.created_at).toLocaleDateString()}</span>
+                                    <span class="text-sm font-extrabold font-mono text-primary">${ticket.fare || 'Standard'}</span>
+                                </div>
+                                <button onclick="showToast('Digital Pass QR Validated!')" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold rounded-xl text-xs flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-[16px]">qr_code_2</span>
+                                    <span>Pass QR</span>
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                });
+        }
+    </script>
+</body>
+
+</html>

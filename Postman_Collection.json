@@ -1,0 +1,440 @@
+{
+  "info": {
+    "name": "Bharat Yatri Backend API Collection",
+    "description": "Complete Postman/Thunder Client Collection for Bharat Yatri Smart Card & Mobility Platform (Smart India Hackathon)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:4000",
+      "type": "string"
+    },
+    {
+      "key": "token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "cardId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "travelEventId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "installmentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "monumentId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "sosId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "groupId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "1. Register User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ramesh Kumar\",\n  \"phone\": \"9876543210\",\n  \"email\": \"ramesh.kumar@example.com\",\n  \"password\": \"123456\",\n  \"role\": \"user\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/register", "host": ["{{baseUrl}}"], "path": ["auth", "register"] }
+          }
+        },
+        {
+          "name": "2. Login User",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"phone\": \"9876543210\",\n  \"password\": \"123456\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/login", "host": ["{{baseUrl}}"], "path": ["auth", "login"] }
+          }
+        },
+        {
+          "name": "3. Refresh JWT Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refreshToken\": \"<insert_refresh_token>\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/auth/refresh", "host": ["{{baseUrl}}"], "path": ["auth", "refresh"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Users & KYC",
+      "item": [
+        {
+          "name": "GET Current User Profile (/users/me)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/users/me", "host": ["{{baseUrl}}"], "path": ["users", "me"] }
+          }
+        },
+        {
+          "name": "POST Submit Aadhaar e-KYC (/users/kyc)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"aadhaarNumber\": \"123456789012\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/users/kyc", "host": ["{{baseUrl}}"], "path": ["users", "kyc"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cards",
+      "item": [
+        {
+          "name": "POST Issue NCMC Card (/cards/issue)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardType\": \"virtual\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/cards/issue", "host": ["{{baseUrl}}"], "path": ["cards", "issue"] }
+          }
+        },
+        {
+          "name": "GET Card By ID/Number (/cards/:id)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/cards/{{cardId}}", "host": ["{{baseUrl}}"], "path": ["cards", "{{cardId}}"] }
+          }
+        },
+        {
+          "name": "PATCH Block Card (/cards/:id/block)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/cards/{{cardId}}/block", "host": ["{{baseUrl}}"], "path": ["cards", "{{cardId}}", "block"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wallet",
+      "item": [
+        {
+          "name": "GET Wallet Balance (/wallet)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/wallet", "host": ["{{baseUrl}}"], "path": ["wallet"] }
+          }
+        },
+        {
+          "name": "POST Topup Wallet (/wallet/topup)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 500\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/wallet/topup", "host": ["{{baseUrl}}"], "path": ["wallet", "topup"] }
+          }
+        },
+        {
+          "name": "GET Wallet Transactions (/wallet/transactions)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/wallet/transactions", "host": ["{{baseUrl}}"], "path": ["wallet", "transactions"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Travel & Fare Ledger",
+      "item": [
+        {
+          "name": "POST Tap-In (/travel/tap-in)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"cardId\": \"{{cardId}}\",\n  \"mode\": \"metro\",\n  \"operatorId\": \"KOLKATA-METRO\",\n  \"route\": \"Esplanade → Park Street\",\n  \"lat\": 22.5645,\n  \"lng\": 88.3516\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/travel/tap-in", "host": ["{{baseUrl}}"], "path": ["travel", "tap-in"] }
+          }
+        },
+        {
+          "name": "POST Tap-Out (/travel/tap-out)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"travelEventId\": \"{{travelEventId}}\",\n  \"lat\": 22.5512,\n  \"lng\": 88.3524\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/travel/tap-out", "host": ["{{baseUrl}}"], "path": ["travel", "tap-out"] }
+          }
+        },
+        {
+          "name": "GET My Travel History (/travel/history)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/travel/history", "host": ["{{baseUrl}}"], "path": ["travel", "history"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Passes",
+      "item": [
+        {
+          "name": "POST Purchase Pass (/passes/purchase)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"city_1day\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/passes/purchase", "host": ["{{baseUrl}}"], "path": ["passes", "purchase"] }
+          }
+        },
+        {
+          "name": "GET Active Passes (/passes/active)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/passes/active", "host": ["{{baseUrl}}"], "path": ["passes", "active"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Credit & EMI",
+      "item": [
+        {
+          "name": "POST Apply Travel Credit (/credit/apply)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lenderName\": \"SBI Yatri Credit\",\n  \"creditLimit\": 25000,\n  \"principal\": 6000,\n  \"tenureMonths\": 6,\n  \"interestRate\": 8.5\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/credit/apply", "host": ["{{baseUrl}}"], "path": ["credit", "apply"] }
+          }
+        },
+        {
+          "name": "GET EMI Schedule (/credit/emi-schedule)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/credit/emi-schedule", "host": ["{{baseUrl}}"], "path": ["credit", "emi-schedule"] }
+          }
+        },
+        {
+          "name": "POST Pay EMI Installment (/credit/emi/:id/pay)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/credit/emi/{{installmentId}}/pay", "host": ["{{baseUrl}}"], "path": ["credit", "emi", "{{installmentId}}", "pay"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Smart Tourism",
+      "item": [
+        {
+          "name": "GET Monuments (/tourism/monuments)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tourism/monuments?state=West%20Bengal", "host": ["{{baseUrl}}"], "path": ["tourism", "monuments"], "query": [{ "key": "state", "value": "West Bengal" }] }
+          }
+        },
+        {
+          "name": "POST Book Monument Ticket (/tourism/monuments/:id/book)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/tourism/monuments/{{monumentId}}/book", "host": ["{{baseUrl}}"], "path": ["tourism", "monuments", "{{monumentId}}", "book"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Safety & Geo-Zones",
+      "item": [
+        {
+          "name": "POST Trigger SOS Alert (/safety/sos/trigger)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"lat\": 22.5448,\n  \"lng\": 88.3426\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/safety/sos/trigger", "host": ["{{baseUrl}}"], "path": ["safety", "sos", "trigger"] }
+          }
+        },
+        {
+          "name": "POST Resolve SOS (/safety/sos/:id/resolve)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/safety/sos/{{sosId}}/resolve", "host": ["{{baseUrl}}"], "path": ["safety", "sos", "{{sosId}}", "resolve"] }
+          }
+        },
+        {
+          "name": "GET Geo-Zones (/safety/geo-zones)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/safety/geo-zones", "host": ["{{baseUrl}}"], "path": ["safety", "geo-zones"] }
+          }
+        },
+        {
+          "name": "POST Create Family Group (/safety/family-groups)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kumar Family Safety Group\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/safety/family-groups", "host": ["{{baseUrl}}"], "path": ["safety", "family-groups"] }
+          }
+        },
+        {
+          "name": "POST Add Family Member (/safety/family-groups/:id/members)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"memberUserId\": \"<target_member_user_id>\",\n  \"permissionLevel\": \"view_location\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/safety/family-groups/{{groupId}}/members", "host": ["{{baseUrl}}"], "path": ["safety", "family-groups", "{{groupId}}", "members"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Audit & Transparency",
+      "item": [
+        {
+          "name": "GET User Access Log (/audit/access-log/:userId)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/audit/access-log/{{userId}}", "host": ["{{baseUrl}}"], "path": ["audit", "access-log", "{{userId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin & Authority Dashboards",
+      "item": [
+        {
+          "name": "POST Authority Access Grant (/admin/access-grant)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"caseId\": \"POLICE-CASE-2026-8891\",\n  \"legalBasis\": \"sos\",\n  \"expiresHours\": 24\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/admin/access-grant", "host": ["{{baseUrl}}"], "path": ["admin", "access-grant"] }
+          }
+        },
+        {
+          "name": "GET Transport Dashboard (/admin/dashboard/transport)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/dashboard/transport", "host": ["{{baseUrl}}"], "path": ["admin", "dashboard", "transport"] }
+          }
+        },
+        {
+          "name": "GET Tourism Dashboard (/admin/dashboard/tourism)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": { "raw": "{{baseUrl}}/admin/dashboard/tourism", "host": ["{{baseUrl}}"], "path": ["admin", "dashboard", "tourism"] }
+          }
+        }
+      ]
+    }
+  ]
+}

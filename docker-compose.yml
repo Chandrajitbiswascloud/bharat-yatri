@@ -1,0 +1,44 @@
+version: "3.9"
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: bharat_yatri_postgres
+    environment:
+      POSTGRES_USER: yatri
+      POSTGRES_PASSWORD: yatri
+      POSTGRES_DB: bharat_yatri
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U yatri -d bharat_yatri"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: bharat_yatri_redis
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    container_name: bharat_yatri_api
+    ports:
+      - "4000:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: "postgresql://yatri:yatri@postgres:5432/bharat_yatri?schema=public"
+      REDIS_URL: "redis://redis:6379"
+
+volumes:
+  pgdata:
