@@ -21,6 +21,39 @@ It integrates:
 
 ---
 
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+  CLI["Client / Postman / Web UI"]
+
+  subgraph NodeAPI["Node.js + TypeScript API (server.ts / app.ts :4000)"]
+    MW["helmet, cors, rateLimit, auth, zod"]
+    MOD["11 Routers (auth, users, cards, wallet, travel, passes, credit, tourism, safety, audit, admin)"]
+    SIO["Socket.io (sosSocket.ts)"]
+    HASH["SHA-256 Chain (hashChain.ts)"]
+  end
+
+  subgraph Stores["Data & Cache"]
+    PG[("PostgreSQL (Prisma)")]
+    RD[("Redis (or Memory Fallback)")]
+  end
+
+  subgraph PyGW["FastAPI Prototype (main.py)"]
+    FA["FastAPI Gateway"]
+    SQ[("SQLite (bharat_yatri.db)")]
+  end
+
+  CLI -->|"REST / HTTPS"| MW --> MOD
+  CLI <-->|"SOS Alerts"| SIO
+  MOD --> PG
+  MOD --> RD
+  MOD --> HASH --> PG
+  CLI -->|"Optional"| FA --> SQ
+```
+
+---
+
 ## 🛠️ Tech Stack
 
 ### Node.js / TypeScript Backend
